@@ -1,8 +1,8 @@
 <?php
-    $something = 'hello';
-    echo var_dump($something); //string(5) "hello"
+    $something = "hello";
+    // echo var_dump($something); //string(5) "hello"
     $anything = 1234;
-    echo var_dump($anything); //int(1234)
+    // echo var_dump($anything); //int(1234)
 
     echo '<br>writing "something"';
     echo '<br>';
