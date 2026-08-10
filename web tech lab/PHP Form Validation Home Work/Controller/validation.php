@@ -1,9 +1,17 @@
 <?php
+session_start();
 $name = "";
 $email = "";
 $website = "";
 $comment = "";
 $gender = "";
+$remember = false;
+$message="";
+
+if(isset($_COOKIE["remember_user"]))
+    {
+        $name=$_COOKIE["remember_user"];
+    }
 
 
 if ($_SERVER["REQUEST_METHOD"] == "POST") 
@@ -15,6 +23,10 @@ if ($_SERVER["REQUEST_METHOD"] == "POST")
         $comment = trim($_POST["comment"] ?? "");
         $gender = trim($_POST["gender"] ?? "");
 
+        $remember=isset($_POST["remember"]) && $_POST["remember"] == "1";
+        $valid = true;
+
+
         if(!empty($name) && strlen($name)>=5)
             {
                 echo "Username: ".$name;
@@ -24,6 +36,7 @@ if ($_SERVER["REQUEST_METHOD"] == "POST")
             {
                 echo "Username must be at least 5 Characters";
                 echo "<br>";
+                $valid = false;
                 
             }
 
@@ -36,6 +49,7 @@ if ($_SERVER["REQUEST_METHOD"] == "POST")
             {
                 echo "Email must be contains '@'";
                 echo "<br>";
+                $valid = false;
             }
         if(!empty($website) && str_contains($website,"."))
             {
@@ -46,6 +60,7 @@ if ($_SERVER["REQUEST_METHOD"] == "POST")
             {
                 echo "Website cannot be empty and must contain '.'";
                 echo"<br>";
+                $valid = false;
             }
         if(!empty($comment) && strlen($comment)>=10)
             {
@@ -56,6 +71,7 @@ if ($_SERVER["REQUEST_METHOD"] == "POST")
             {
                 echo "Comment must be at least 10 character";
                 echo "<br>";
+                $valid = false;
             }
         if(!empty($gender))
             {
@@ -66,7 +82,22 @@ if ($_SERVER["REQUEST_METHOD"] == "POST")
             {
                 echo "Gender should be selected";
                 echo "<br>";
+                $valid = false;
+            }
+        if($valid)
+            {
+                $_SESSION["logged_in"]=true;
+                $_SESSION["username"]=$name;
+                $message="Log In Successful! Session Created";
+
+                if($remember){
+                    setcookie("remember_user", $name, time() + 60*60*24*7, "/");
+                }
+                else{
+                    setcookie("remember_user", "", time() - 3600, "/");
+                }
             }
         
-}
+    }
+
 ?>

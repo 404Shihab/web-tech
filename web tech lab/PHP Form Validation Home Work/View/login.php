@@ -61,6 +61,16 @@ include "../Controller/validation.php"
     </script>
 </head>
 <body>
+    <?php if (isset($_SESSION["logged_in"]) && $_SESSION["logged_in"] === true) 
+    {
+        echo "<h2>Welcome, " . $_SESSION["username"] . "!</h2>";
+    } ?>
+
+    <?php if (!empty($message)) 
+    {
+        echo "<h3>" . $message . "</h3>";
+    } ?>
+    
     <h1>PHP Form Validation</h1>
     <form method="post" action="" onsubmit="return collect_data()">
         <p style="color:red">* required field</p>
@@ -101,6 +111,12 @@ include "../Controller/validation.php"
                     <label for="other">Other</label>
                     <span style="color:red">*</span>
                     <?php echo $gender ?>
+                </td>
+            </tr>
+            <tr>
+                <td colspan="2">
+                    <input type="checkbox" name="remember"  id="remember" value="1" <?php echo (!empty ($_COOKIE["remember_user"])) ? "checked" : ""; ?>>
+                    <label for="remember">Remember me</label>
                 </td>
             </tr>
             <tr>
