@@ -91,13 +91,31 @@ if ($_SERVER["REQUEST_METHOD"] == "POST")
                 $message="Log In Successful! Session Created";
 
                 if($remember){
-                    setcookie("remember_user", $name, time() + 60*60*24*7, "/");
+                    setcookie("remember_user", $name, time() + 86400*30, "/");
                 }
                 else{
                     setcookie("remember_user", "", time() - 3600, "/");
                 }
+
+                $jsonfile = "../Model/user.json";
+                $users =[];
+                if(file_exists($jsonfile))
+                    {
+                        $jsonData = file_get_contents($jsonfile);
+                        $users = json_decode($jsonData, true) ?? [];
+
+                        $users[]=[
+                            'username' => $name,
+                            'email' => $email,
+                            'website' => $website,
+                            'comment' => $comment,
+                            'gender' => $gender,
+                            'timestamp' => time()
+                        ];
+
+                        file_put_contents($jsonfile, json_encode($users , JSON_PRETTY_PRINT));
+                    }
             }
-        
     }
 
 ?>
