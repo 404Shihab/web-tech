@@ -60,7 +60,7 @@
                     if(file_exists($jsonFile))
                         {
                             $jsonData = file_get_contents($jsonFile);
-                            $user = json_decode($jsonData,true) ?? [];
+                            $users = json_decode($jsonData,true) ?? [];
 
 
                             $users []=[
