@@ -47,7 +47,7 @@
             </tr>
             <tr>
                 <td colspan="2">
-                    <input type="checkbox" name="remember" id="remember" value="1" <?php  ?>>
+                    <input type="checkbox" name="remember" id="remember" value="1" <?php echo (!empty($_COOKIE["remember_user"])) ? "checked" : "";  ?>>
                     <label for="remember">Remember me</label>
                 </td>
                 
